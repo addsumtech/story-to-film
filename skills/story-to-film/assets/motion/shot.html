@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>Story to Film · {{NAME}}</title>
+  <style>
+    body { margin:0; background:#060c17; }
+    #shot { position:relative; overflow:hidden; width:{{W}}px; height:{{H}}px; }
+    canvas { display:block; }
+  </style>
+  <script src="gsap.min.js"></script>
+  <script src="catalog.js"></script>
+  {{FX}}
+  <script src="motion.js"></script>
+</head>
+<body>
+  <main id="shot" data-composition-id="shot" data-start="0" data-duration="{{SECONDS}}"
+        data-width="{{W}}" data-height="{{H}}">
+    <canvas id="frame" width="{{W}}" height="{{H}}"{{BLEED}}></canvas>
+  </main>
+{{IMAGES}}
+  <script>
+    const props = {{PROPS}};
+    const images = Array.from(document.images);
+    let paint, position = 0;
+    function init() {
+      const media = Object.fromEntries(images.map(img => [img.id, img]));
+      paint = Motion.mount(document.getElementById("frame"), "{{ID}}", props, media);
+      paint(position);
+    }
+    if (images.length) Promise.all(images.map(img => img.decode())).then(init);
+    else init();
+
+    // A property setter also runs on a silent seek. GSAP callbacks can be suppressed by a renderer.
+    const clock = {
+      get progress() { return position; },
+      set progress(value) { position = value; if (paint) paint(value); }
+    };
+    const tl = gsap.timeline({paused:true});
+    tl.to(clock, {progress:1, duration:{{SECONDS}}, ease:"none"}, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["shot"] = tl;
+
+    // The standalone file is also a local player. HyperFrames owns the clock everywhere else.
+    if (location.protocol === "file:" && self === top) {
+      const css = document.createElement("style");
+      css.textContent = "body{display:grid;place-items:center;height:100vh} #shot{width:100vw;height:100vh} canvas{width:100%;height:100%;object-fit:contain;cursor:pointer}";
+      document.head.append(css);
+      document.getElementById("frame").onclick = () => {
+        if (tl.progress() === 1) tl.restart();
+        else tl.paused(!tl.paused());
+      };
+      window.addEventListener("load", () => tl.play(0));
+    }
+  </script>
+</body>
+</html>

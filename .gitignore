@@ -1,0 +1,29 @@
+# The skill and recipes travel. Renders, user material and local environments stay local.
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+work/
+renders/
+output/
+*.wav
+*.aiff
+*.mp4
+*.mov
+*.mkv
+*.blend1
+.ruff_cache/
+.hyperframes/
+
+# Keep voices, local settings and project media outside the skill.
+*.mp3
+*.flac
+*.m4a
+*.webm
+*.blend
+*.safetensors
+node_modules/
+preferences.json
+voices/

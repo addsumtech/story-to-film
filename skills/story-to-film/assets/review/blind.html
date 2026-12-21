@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一次看片</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;background:#111314;color:#f7f0e2;font:16px/1.7 system-ui,sans-serif;padding:3vw 5vw 9vh}h1{font-family:serif;font-size:clamp(26px,4vw,38px);margin:0}
+p,small{color:#c5c6c7}video{display:block;width:100%;max-height:70vh;background:#060708;border-radius:5px}
+button,textarea,select{font:inherit;border:0;border-radius:6px;padding:9px 14px}button{background:#f9cf94;color:#191713;cursor:pointer;font-weight:650;margin-top:18px}
+textarea,select{display:block;background:#232627;color:inherit;width:100%;border:1px solid #44484a;margin-top:6px}label{display:block;margin-top:20px}
+</style>
+<main>
+<h1>第一次看片</h1>
+<p>请先静音看一遍。尽量连续看完，再凭第一印象回答。</p>
+<video controls muted playsinline preload="metadata" src="watch.mp4"></video>
+<button id="start">记录第一印象</button>
+<form hidden>
+<label>你之前看过这条片的脚本或分镜吗？
+<select name="prior" required><option value="">请选择</option><option value="unbriefed">没有</option><option value="familiar">看过，或参与过制作</option></select></label>
+<label>闭上眼，最先浮现的是哪个画面？情绪在什么时候变了？
+<textarea rows="3" name="memory" required></textarea></label>
+<label>你看到什么变化？哪个细节让你这么判断？
+<textarea rows="3" name="change" required></textarea></label>
+<label>在哪一刻走神、看不清，或还想再停留一下？可以写大致秒数。
+<textarea rows="2" name="moment"></textarea></label>
+<button>保存看片记录</button>
+<p>记录只下载到本机，关页前请保存。</p>
+</form>
+</main>
+<script>
+const token = /*REVIEW_DATA*/;
+const form = document.querySelector("form");
+const player = document.querySelector("video");
+let ended = false;
+player.addEventListener("ended", () => {ended = true});
+document.querySelector("#start").onclick = function () {
+  this.hidden = true;
+  player.pause();
+  form.hidden = false;
+  form.scrollIntoView({block:"nearest"});
+};
+form.onsubmit = event => {
+  event.preventDefault();
+  const data = {id:token, ended, ...Object.fromEntries(new FormData(form))};
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:"application/json"}));
+  link.download = "recall.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</html>

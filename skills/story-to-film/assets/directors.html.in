@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>导演参考库 · Story to Film</title>
+<style>
+:root{--paper:#faf9f5;--ink:#20221f;--muted:#646960;--line:#dedfd6;--hot:#a13b1a;--tag:#f4e8df;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,92%);color:var(--ink);background:var(--paper);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+a{color:var(--hot);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#64230d}
+.mast{padding:32px 0 21px;border-bottom:1px solid var(--ink)}
+.mark{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:10px;background:var(--hot);box-shadow:4px -4px 0 var(--tag)}
+.shortcuts{display:flex;align-items:center;gap:12px;margin-top:13px;font-size:14px}
+.shortcuts a{text-decoration:none;border-bottom:1px dotted currentColor}
+.shortcuts a:hover{border-bottom-style:solid}
+.eyebrow{font:12px var(--mono);letter-spacing:2px;color:var(--muted)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+h1{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em;margin:0;line-height:1.28}
+input{font:inherit;width:min(350px,100%);border:1px solid #c2c4bb;border-radius:6px;background:#fff;padding:9px 14px;color:inherit;appearance:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+main{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;margin:27px 0 60px}
+nav{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto;font-size:14px}
+nav a{display:block;padding:4px 12px;text-decoration:none;color:var(--muted);border-radius:5px}
+nav a:nth-child(12){margin-top:18px}
+nav a[aria-current]{background:var(--ink);color:white;font-weight:600}
+nav a:not([aria-current]):hover{background:var(--tag)}
+section{margin:0 0 50px}
+h2{line-height:1.4;font-size:clamp(23px,3vw,31px);letter-spacing:-.028em;margin:6px 0 12px}
+h3{font-size:19px;line-height:1.5;margin:30px 0 10px}
+small,.num{font:13px var(--mono);letter-spacing:.05em;color:var(--hot)}
+header{padding-bottom:8px}
+header p{color:var(--muted);font-size:15px;margin:8px 0 12px;max-width:55em}
+#history p,#trial p,#sources p{font-size:16px;color:var(--ink);max-width:50em}
+#history .links,#trial .links{line-height:1.9}
+details, img{scroll-margin-top:72px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:baseline;cursor:pointer;padding:17px 4px;line-height:1.48}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--muted)}
+details[open]>summary:after{content:"−"}
+summary:hover .title,details[open] .title{color:var(--hot)}
+.title{font-size:19px;font-weight:620;overflow-wrap:anywhere}
+em{display:block;font:400 15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);margin-top:2px}
+.body{max-width:52em;margin:0 4% 28px 58px}
+.body p{margin:12px 0}
+b{font-weight:650;color:var(--ink)}
+.links{color:var(--muted);font-size:14px;margin-bottom:12px}
+.table{overflow:auto;margin:16px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7}
+th,td{text-align:left;padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--line);min-width:8em}
+tr:first-child{font-weight:600;background:#eeeee7}
+img{max-width:100%;height:auto}
+li{margin-bottom:10px}
+ul{padding-left:1.4em}
+#count{color:var(--muted);font-size:14px}
+#count:not(:empty){margin:0 0 14px}
+footer{font-size:13px;color:var(--muted);padding:12px 0 26px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .eyebrow{font-size:clamp(10px,3vw,12px);letter-spacing:1px}
+ .shortcuts{gap:14px;font-size:14px}
+ #history table,#trial table{line-height:1.64}
+ #history tr,#trial tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+ #history td,#trial td,#history th,#trial th{display:block;padding:5px 0;border:none;text-align:left}
+ #history td:not(:first-child):before,#trial td:not(:first-child):before{content:attr(data-column) "　";color:var(--hot);font-size:13px}
+ #history tr:first-child,#trial tr:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .mast{padding-top:22px}.head{align-items:flex-start;flex-direction:column}input{width:100%}
+ main{display:block;margin:0 0 36px}nav{display:flex;top:0;z-index:1;gap:5px;white-space:nowrap;padding:12px 0;background:var(--paper);margin-bottom:12px}nav a:nth-child(12){margin-top:0}
+ .body{margin:0 0 21px}summary{grid-template-columns:29px 1fr auto;gap:6px}.title{font-size:17px}em{font-size:14px}h2{margin-top:4px}
+}
+</style>
+<div class="mast">
+ <div class="eyebrow"><span class="mark"></span>STORY TO FILM  /  DIRECTOR’S LIBRARY</div>
+ <div class="head"><h1>导演参考库</h1><input type="search" aria-label="搜索全部导演笔记" placeholder="搜片名、动作或问题，如「水位」" id="query"></div>
+ <div class="shortcuts"><a href="#history">圆明园与五千年</a><a href="#trial">叙事试镜</a><a href="#community">社区实验</a></div>
+</div>
+<main>
+<nav aria-label="创作问题"><!--nav--></nav>
+<article><p id="count" role="status"></p><!--notes--></article>
+</main>
+<footer>50 支宣传片　·　21 个社区实验　·　历史与叙事试镜　　笔记可离线阅读，回看片源需要联网。</footer>
+<script>
+for(const table of document.querySelectorAll("table")){
+  const columns=[...table.querySelectorAll("th")].map(col=>col.textContent);
+  for(const td of table.querySelectorAll("td"))td.dataset.column=columns[td.cellIndex];
+}
+const tabs=[...document.querySelectorAll("nav a")];
+const notes=[...document.querySelectorAll("section")].map(section=>({
+  section, header:section.querySelector("header").textContent.toLowerCase(),
+  cards:[...section.querySelectorAll("details")].map(card=>[card,card.textContent.toLowerCase()])
+}));
+const input=document.querySelector("#query"), statusLine=document.querySelector("#count");
+function show(scroll){
+  const term=input.value.trim().toLowerCase();
+  const id=location.hash.slice(1)||"index";
+  const target=document.getElementById(id);
+  const current=target?.closest("section")?.id||"index";
+  let count=0;
+  for(const link of tabs){
+    const active=!term&&link.hash==="#"+current;
+    if(active){
+      link.setAttribute("aria-current","page");
+      const nav=link.parentNode;
+      if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=link.offsetLeft-8;
+    }
+    else link.removeAttribute("aria-current");
+  }
+  for(const {section,header,cards} of notes){
+    const all=term?header.includes(term):(current==="index"?section.dataset.kind==="film":section.id===current);
+    let matches=0;
+    for(const [card,copy] of cards){
+      card.hidden=!(all||(term&&copy.includes(term)));
+      if(!card.hidden)matches++;
+      if(card===target&&!term)card.open=true;
+    }
+    section.hidden=!all&&!matches;
+    if(!section.hidden)count+=matches||1;
+  }
+  statusLine.textContent=term?(count?"找到 "+count+" 条相关笔记":"没有匹配的笔记，试试缩短关键词。"):"";
+  if(scroll){
+    if(target?.matches("details,img"))target.scrollIntoView({block:"start"});
+    else window.scrollTo(0,0);
+  }
+}
+input.addEventListener("input",()=>show(false));
+document.addEventListener("click",e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(!link)return;
+  input.value="";
+  if(location.hash===link.hash){e.preventDefault();show(true)}
+});
+window.addEventListener("hashchange",()=>{input.value="";show(true)});
+show(Boolean(location.hash));
+</script>
+</html>

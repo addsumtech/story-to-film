@@ -1,0 +1,94 @@
+# Story to Film
+
+**用代码拍一部可以逐镜修改的短片。** 这是给 AI 编程助手用的导演 Skill。从故事、产品或实拍素材开始，先试一场戏，再做分镜、搭景、运镜、剪辑、配音和审片。成片之外，保留能继续修改的工程。
+
+[![《万古一日》五分钟宽银幕短片](showcase/dawn.jpg)](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)
+
+**[下载《万古一日》完整影片 · MP4](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)**　[看分镜设计与创作依据](showcase/README.md)
+
+把中华五千年放进一天。从陶寺夯土柱间的晨光，到中国空间站的舷窗，首尾都有人在等日出。这部作品由 69 个三维镜头组成，经过多轮定制、试拍和审片。安装包只带通用工具，影片单独下载。
+
+## 安装
+
+```sh
+npx skills add addsumtech/story-to-film
+```
+
+也可以下载并复制整个 [skills/story-to-film](skills/story-to-film/SKILL.md) 到你使用的助手的技能目录。新会话里试试下面这句话。
+
+> 用 story-to-film 拍一支 20 秒的离别短片。夜里，火车从站台开走。最后一扇窗滑过时，车里的人和站台上那个人的倒影才第一次站到一起。只听见车轮声。先给我看这最后一镜。
+
+想改一镜，可以接着说「保留机位和灯光，让倒影晚半秒出现。先把修改前后连起来给我看」。在工程里把这一镜改好，再出整片。
+
+**环境**　助手需要能读写工程、运行命令。浏览动效只需现代浏览器。剪辑与验片用 Python 3.10+、FFmpeg、FFprobe、NumPy 和 Pillow。动效导出、Blender、Metal 和本地语音按镜头选用，模型和工具按需安装。Metal 场景需要支持 Metal 的 Mac。安装 Skill 不会自动安装渲染器或模型。
+
+## 先看一镜
+
+下载仓库后，用浏览器打开本地 [动效库](skills/story-to-film/assets/motion/index.html#revise)，选择「中途改口」，点播放。无需安装依赖或登录。指针先指出入口，再把竖列转成横条。屏幕出现「等等」，画面停一拍，随后图例移到右边。这个示例用文字表现对话，默认无声。
+
+展开「调整参数与导出」，粘贴[图书借阅示例](skills/story-to-film/references/motion.md#换一组数据试镜)，点「应用预览」。横竖画幅都能查看。想接进自己的影片时再选用 [HyperFrames 导出](skills/story-to-film/references/motion.md#一镜出片)。
+
+## 从一场戏开始
+
+想拍出电影感，可以告诉它「我想让观众先感到逼仄，再突然看到旷野。先让我听见风，跟着白帆走出洞口。」它会先试决定性的一镜，再用构图、光色和声音组织前后段。纯音乐片可以全程没有旁白。需要解释原理或演示产品时，关键动作可以随实际说到的词出现。
+
+[画师与画中人](skills/story-to-film/references/directors/response.md)记录了一段 45 秒短片如何从眉间一点红展开一片山河，又怎样把这一笔还给画师。[三种景别试镜](skills/story-to-film/references/spatial.md)用《赤沙港》同一时刻的全景、中景、特写说明为什么有时该留在远处。[导演审片](skills/story-to-film/references/screening.md)可以回看原片、比较同场景光色、逐句核对动作、生成独立的静音盲看页，并定位需要回看的动态画质问题。新增流程在本地运行，无需云端 API。
+
+## Director’s Library · 导演参考库
+
+[按创作问题选片](skills/story-to-film/references/directors/index.md)。50 支宣传片各有回看时间、导演判断、换题材的试法和该放弃的条件。可以从[同一场日出的两种剪法](skills/story-to-film/references/directors/trial.md)开始，或看[怎样让几千年的时间从一个动作里闪过](skills/story-to-film/references/directors/history.md)。另有 [21 个 Astra 社区实验](skills/story-to-film/references/directors/community.md)。
+
+## 其他用法
+
+- **只拆参考片**　用 `$story-to-film` 拆这条广告。按时间码核对画面里的提示词，分析分镜、节奏、留白和素材。分清可见事实与推断，给我一段新提示词，先不做片。
+- **从参考到新片**　先汇报参考片最值得借的一个转场，再用它给我的产品做一支中文纯配乐短片。用我提供的录屏展示变化，保留结果让我看清楚。
+- **剪实拍**　把这些实拍剪成一支有电影感的城市短片，想让海外观众有来走走的冲动。
+- **重剪旧片**　这版可以推倒重来。保留最打动人的一镜，其他重新想。
+
+拍通用产品时，默认隐藏[仅供演示的工具名称](skills/story-to-film/references/launch.md#区分产品和演示环境)，保留实际输入、操作和结果。功能本身依赖特定平台或快捷键时，说明条件并展示真实反馈。
+
+## 从参考片开始
+
+[拆解与迁移](skills/story-to-film/references/reference.md)说明怎么核对原话、用时间码分析转场，再换成自己的产品动作。可在仓库根目录用你自己的视频试试取帧。把一段至少 10 秒的素材放在 input.mp4。准备 Python 3.10+、Pillow、FFmpeg 和 FFprobe，输出用新目录。
+
+```bash
+python3 -B skills/story-to-film/scripts/review.py input.mp4 --out work/scan --every 0.5 --at 3.5 196f
+```
+
+打开 `work/scan/board-01.jpg` 看带时间码的分镜图，末尾检查图含指定位置前后的帧。`review.json` 记录所测文件的参数、声音和时间。判断提示词是否完整、动作为什么成立，仍需对照原片。
+
+## 动效库
+
+用浏览器打开本地 [动效库](skills/story-to-film/assets/motion/index.html)，可按组连播、逐帧查看，切换 16:9、3:4、9:16，修改和保存参数。预览无需联网。试试把「改一个数字」中的 `to` 换成 4120，再看「折线成山」怎样接上去。还可以把界面点按换成自己的前后截图，或用原文和批注解释一个判断。
+
+[光影转场](skills/story-to-film/assets/motion/index.html#ribbon)收录了从 Topic to Video 宣传片中拆出的 11 个镜头。在「胶片播放键」中展开「调整参数与导出」，选几张自己的照片，看它们怎样折成播放键。点「本组连播」可看完 42 秒的示例，从光环入字到影片墙，再回到开场。建议用开启图形加速的 Chrome 观看。
+
+[HyperFrames 单镜制作](skills/story-to-film/references/motion.md)是可选路径。只在需要时用 Node.js、Chrome 和 FFmpeg 在本地渲染，再接原有剪辑、配乐和验片工具。其他镜头照常使用实拍、Metal 或 Blender。
+
+## 可复用场景库
+
+[11 套场景源码](skills/story-to-film/references/scenes.md)包含 55 个镜头，配有[逐镜导演卡](skills/story-to-film/references/originals/index.md)。可以只取《赤沙港》穿过岩拱的一镜，也可以改《晚安，收到》里两扇窗的颜色和回应时间，让灯光与开关声一起移动。
+
+用 `python3 skills/story-to-film/scripts/scenes.py list` 查镜头，按[试镜步骤](skills/story-to-film/references/scenes.md)把源码复制到独立项目。渲染需要支持 Metal 的 Mac。
+
+## 可单独使用的工具
+
+- [本地强制对齐](skills/story-to-film/references/workflow.md#本地强制对齐) 用 Qwen3-ForcedAligner 在本机对齐实际人声和朗读稿。每次换声或剪掉停顿后重新生成逐词时间和字幕。
+- [本地配音](skills/story-to-film/references/workflow.md#voxcpm2-本地配音) 在 Apple 芯片的 Mac 上用 VoxCPM2 逐句试读，生成旁白、时间线和 SRT 字幕。模型单独下载，准备好后可离线使用。
+- [帧级剪辑与导出](skills/story-to-film/scripts/cut.py) 将录像、静帧、整条合成画面或着色器输出与配乐合成。素材不足会报告，已有成片不会被覆盖。
+- [离线作曲](skills/story-to-film/scripts/score.py) 用节拍或帧号放置动机、空间声和拟音。参见[声音工具](skills/story-to-film/references/tools.md)。
+- [Metal 渲染宿主](skills/story-to-film/scripts/Stage.swift) 供 Mac 项目写自己的空间和材质，支持子帧曝光和指定帧试镜。实拍剪辑可直接跳过。
+- [验片](skills/story-to-film/scripts/review.py) 完整解码，检查时间、响度和真峰值，导出逐镜检查图，供人工判断。
+
+更多用例见[制作工具](skills/story-to-film/references/tools.md)。仓库含通用源码与示例场景，个人工程、录音和配置留在本机。
+
+## 本地验证
+
+在仓库根目录运行 `python3 -B -m unittest discover -s tests -v`。需要 FFmpeg、FFprobe、Python 的 NumPy、Pillow、SciPy、SoundFile。三维测试另用 bpy，动态测试用 OpenCV。做真实录音回归时，先按[对齐说明](skills/story-to-film/references/workflow.md#本地强制对齐)准备模型，在仓库外放两段自己的普通话录音，分别是 `l01.wav`「假如，把五千多年的中华文明，放进一天」和 `l02.wav`「现在，天还没亮」。将环境变量 `STORY_TO_FILM_TEST_TAKES` 指向这个目录后再运行。缺少这些可选条件时会标出跳过的项目。
+
+## 致谢
+
+- [topic-to-video](https://github.com/addsumtech/topic-to-video) 帮我们把真实操作、连续粗剪、声画同步和逐镜复查串成制作流程。终端采集与配音拼接工具改编自这个 Skill。
+- [HyperFrames](https://github.com/heygen-com/hyperframes) 让可调参数的网页动效能单独导出成镜头。
+
+更多创作参考、工具和具体改动见[致谢与来源](skills/story-to-film/ACKNOWLEDGMENTS.md)。本项目采用 [MIT 许可](LICENSE)，两份改编脚本保留[原项目许可](skills/story-to-film/scripts/LICENSE-topic-to-video.txt)。

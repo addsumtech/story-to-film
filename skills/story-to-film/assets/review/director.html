@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导演审片</title>
+<style>
+:root{color-scheme:dark;--bg:#121313;--paper:#f4f1eb;--line:#343735;--muted:#afb3b0;--gold:#f6c989}
+*{box-sizing:border-box}body{max-width:1420px;margin:auto;padding:38px 4vw 9vh;background:var(--bg);color:var(--paper);font:15px/1.65 system-ui,sans-serif}
+header,nav,.row,.responses{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1{font:600 clamp(30px,4vw,48px)/1.25 serif}h2{font-weight:550;margin:25px 0 6px}h3{font-size:18px;font-weight:550}
+p{margin:7px 0;max-width:78ch;white-space:pre-line}p,figcaption,small{color:var(--muted)}.warm,summary{color:var(--gold)}
+#intent{color:var(--paper);font-size:18px}nav{position:sticky;top:0;z-index:1;background:var(--bg);margin:22px 0 10px;justify-content:flex-start;border-bottom:1px solid var(--line);gap:0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #494e4a;border-radius:6px;background:#1e211f;padding:9px 14px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{color:var(--gold)}nav button{color:var(--muted);border:0;border-radius:0;background:none;border-bottom:2px solid transparent;padding:13px}
+nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}article{padding:22px 0 24px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row{justify-content:flex-start;gap:8px 28px}small,figcaption{font:13px/1.5 ui-monospace,monospace}.triptych,.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+img{width:100%;height:auto;max-height:53vh;object-fit:contain;background:#090a0a;display:block;border-radius:3px}
+figcaption{margin-top:6px}.responses{margin-top:14px}textarea{flex:1;min-width:200px;min-height:46px;resize:vertical}summary{padding:8px 0}
+.tone .looks{filter:grayscale(1)}.swatches{display:flex;gap:2px;margin:6px 0}.swatches span{height:10px;flex:1}#save{background:var(--gold);color:#241b12;border:0;font-weight:600}
+dialog{width:min(1100px,96vw);background:var(--bg);color:inherit;padding:16px;border:1px solid var(--line);border-radius:10px}
+dialog::backdrop{background:#000c}video{width:100%;max-height:65vh;display:block;margin-top:12px;background:#050606}dialog .row{justify-content:space-between}
+@media(max-width:690px){body{padding:18px 14px 55px}nav button{font-size:14px;padding:9px 6px}.triptych,.looks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.triptych figure,.looks figure{min-width:80%;scroll-snap-align:start}textarea,select{flex:auto;width:100%}}
+</style>
+<header><h1>导演审片</h1><div class="row"><button id="watch">看全片</button><button id="save">保存审片记录</button></div></header>
+<dialog>
+  <div class="row"><h3 id="what"></h3><button id="close">关闭</button></div>
+  <video controls playsinline preload="metadata"></video>
+  <p id="message"></p>
+  <label>选择本地原片　<input type="file" id="source" accept="video/*"></label>
+</dialog>
+<p id="intent"></p><small id="meta"></small>
+<nav aria-label="审片视角"></nav><main></main>
+<script>
+const film = /*REVIEW_DATA*/;
+const [n,d=1] = film.fps.split("/").map(Number);
+const time = f => (f*d/n).toFixed(3)+" s";
+const notes = {shots:[], looks:[], cues:[], issues:[], recall:[]};
+const main = document.querySelector("main"), nav = document.querySelector("nav");
+const sections = [];
+function el(parent,tag,text,cls=""){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  node.className=cls;parent.append(node);return node;
+}
+function section(name,hint){
+  const node=el(main,"section"), button=el(nav,"button",name);
+  sections.push([button,node]);
+  button.onclick=()=>{for(const [b,v] of sections){v.hidden=v!==node;b.setAttribute("aria-pressed",String(v===node))}
+    window.scrollTo(0,0)};
+  el(node,"p",hint);return node;
+}
+function label(where,tag,name,value){
+  if(value)el(where,tag,name+"　"+value);
+}
+function picture(where,f,caption=""){
+  const figure=el(where,"figure"), image=el(figure,"img");
+  image.style.aspectRatio=film.size.join("/");image.loading="lazy";image.src="stills/"+f+".jpg";image.alt=caption+" 第 "+f+" 帧";
+  el(figure,"figcaption",caption+"   f"+f+"    "+time(f));return figure;
+}
+const dialog=document.querySelector("dialog"), video=dialog.querySelector("video");
+const message=document.querySelector("#message");
+let file=film.media, current=null;
+function play(){
+  if(!dialog.open)return;
+  if(!file){message.textContent="请先选择与审片表对应的原片。";return}
+  if(video.getAttribute("src")!==file){
+    video.onloadedmetadata=play;video.setAttribute("src",file);return;
+  }
+  if(Math.abs(video.duration-film.frames*d/n)>.1){
+    message.textContent="这支影片的时长与审片表不一致，请检查版本。";return;
+  }
+  message.textContent=current?"前后各保留半秒。可拖动时间条调整。":"";
+  video.currentTime=current?Math.max(0,current[0]*d/n-.5):0;
+  video.play().catch(()=>{message.textContent="可用播放按钮开始。"});
+}
+function openClip(span){
+  current=span;
+  document.querySelector("#what").textContent=span?time(span[0])+" – "+time(span[1]):"看全片";
+  dialog.showModal();play();
+}
+video.ontimeupdate=()=>{
+  if(current&&video.currentTime>=current[1]*d/n+.5){video.pause();current=null}
+};
+video.onerror=()=>{message.textContent="原片已移动或浏览器不支持这个格式，请选择本地原片。"};
+document.querySelector("#source").onchange=event=>{
+  const pick=event.target.files[0];if(!pick)return;
+  if(file?.startsWith("blob:"))URL.revokeObjectURL(file);
+  file=URL.createObjectURL(pick);play();
+};
+document.querySelector("#watch").onclick=()=>openClip(null);
+document.querySelector("#close").onclick=()=>dialog.close();
+dialog.onclose=()=>{video.pause();current=null};
+function triptych(node,item){
+  const row=el(node,"div",undefined,"triptych");
+  for(const f of item.stills)picture(row,f);
+  el(node,"button","回看这段").onclick=()=>openClip(item.span);
+}
+function response(node,group,id,options){
+  const note={id,verdict:"待看",note:""};notes[group].push(note);
+  const row=el(node,"div",undefined,"responses"), menu=el(row,"select");
+  menu.setAttribute("aria-label","复核判断 "+id);
+  for(const option of ["待看",...options]) el(menu,"option",option);
+  menu.onchange=()=>note.verdict=menu.value;
+  const msg=el(row,"textarea");msg.rows=1;msg.placeholder="留哪一帧，改哪一处，为什么";msg.setAttribute("aria-label","审片备注 "+id);
+  msg.oninput=()=>note.note=msg.value;
+}
+document.querySelector("#intent").textContent=film.intent||"看完以后，哪一个画面会留下来？";
+document.querySelector("#meta").textContent=film.shots.length+" 镜    /    "+film.fps+" fps    /    "+time(film.frames)+"    ·    记录保存在本页，关闭前请导出";
+const shots=section("镜头与情绪","先看一遍原片，再用首帧、代表帧、末帧检查视线和剪点。声音与运动要回原片确认。");
+for(const s of film.shots){
+  const node=el(shots,"article");
+  el(node,"h3",String(s.number).padStart(2,"0")+"　"+s.name);
+  if(s.feeling)el(node,"p",s.feeling,"warm");
+  const row=el(node,"div",undefined,"row");
+  for(const [k,title] of Object.entries({first:"第一眼",action:"动作",result:"落点",next:"下一眼"}))label(row,"p",title,s[k]);
+  triptych(node,s);
+  label(node,"p","摄影",s.camera);label(node,"p","声音",s.sound);
+  response(node,"shots",s.number,["保留","换机位","改节奏","重拍"]);
+}
+const art=section("光色与材质","同一场景放在一起看。色条取自代表帧，检查高光、材质、文字与背景。刻意改变光色的转折单独判断。");
+const tone=el(art,"button","只看明暗");
+tone.setAttribute("aria-pressed","false");
+tone.onclick=()=>{
+  const mono=art.classList.toggle("tone");
+  tone.setAttribute("aria-pressed",String(mono));
+  tone.textContent=mono?"恢复彩色":"只看明暗";
+};
+for(const key of new Set(film.shots.map(s=>s.look))){
+  el(art,"h2",key||"未分组");
+  const look=film.looks[key]||{};
+  for(const [field,title] of Object.entries({light:"光源",palette:"色彩",material:"材质",type:"文字"}))label(art,"p",title,look[field]);
+  const gallery=el(art,"div",undefined,"looks");
+  for(const s of film.shots.filter(s=>s.look===key)){
+    const fig=picture(gallery,s.stills[1],s.number+" "+s.name);
+    const swatches=el(fig,"div",undefined,"swatches");
+    for(const color of s.colors){const sw=el(swatches,"span");sw.style.backgroundColor=color;sw.title=color}
+  }
+  response(art,"looks",key,["一致","有意转折","需统一"]);
+}
+if(film.cues.length){
+  const cues=section("声音与画面","逐段回看动作和声音。旁白按对齐词时，其他声点按镜头表。可见区间取自工程标注。氛围段允许错开，听它怎样改变感受。");
+  for(const c of film.cues){
+    const node=el(cues,"article");
+    el(node,"h3",c.text||c.show||c.name);
+    const tag={mood:"氛围",action:"动作",open:"自由处理"}[c.mode];
+    el(node,"p",tag+"　"+c.name+"　"+(c.phrase===c.text?"":c.phrase),"warm");
+    if(c.text)label(node,"p","画面意图",c.show);
+    const timing={miss:"没有重叠",partial:"部分重叠",covered:"时间覆盖",unknown:"未标注可见帧"}[c.timing];
+    el(node,"p","目标帧 ["+c.span.join(", ")+")　"+(c.visible?"可见帧 ["+c.visible.join(", ")+")　":"")+timing,
+       c.mode==="action"&&c.missing_frames?"warm":"");
+    triptych(node,c);
+    response(node,"cues",c.name,c.mode==="mood"?["情绪成立","有意留白","需调整"]:["清楚","不完整","与原意相反","有意留白"]);
+  }
+}
+const qa=section("技术复核","异常是回看片段的线索。只有标注过的范围能检查遮挡，未测项目留待人工复核。");
+const audio=film.audio;
+if(audio){
+  el(qa,"p","声音　"+(audio.lufs??"未测")+" LUFS　真峰值 "+(audio.true_peak_dbtp??"未测")+" dBTP");
+}else el(qa,"p","此版本没有音轨。");
+const hints={
+ "Blind copy retains any burned-in text. Check before screening.":"盲看版未遮挡文字，请先检查烧入的字幕。",
+ "No consistent motion tracked for pan speed":"没有追踪到一致的画面运动，无法估计移速。",
+ "Limited true-peak headroom after encoding":"编码后的真峰值余量较小，请听一遍最响处。",
+ "Soundtrack is silent or nearly silent":"音轨静音或接近静音。",
+ "No integrated loudness reading":"未测到综合响度。",
+ "No declared audio duration. Inspect sync by ear.":"音轨未声明时长，请回听首尾。",
+};
+for(const msg of [...film.errors,...film.warnings]){
+  if(/^(Inspect \d+ motion|Review \d+ bounding|CAMBI not measured|Review detected black)/.test(msg))continue;
+  const missing=film.cues.find(c=>msg.startsWith(c.name+": need ["));
+  el(qa,"p",missing?"检查「"+(missing.phrase||missing.name)+"」的画面，标注范围有 "+missing.missing_frames+" 帧未覆盖。":hints[msg]||msg,"warm");
+}
+for(const event of film.events){
+  const names={freeze_start:"画面静止起点",freeze_end:"画面静止终点",freeze_duration:"静止时长",
+    black_start:"黑场起点",black_end:"黑场终点",black_duration:"黑场时长",
+    silence_start:"静音起点",silence_end:"静音终点",silence_duration:"静音时长"};
+  const values=[...event.matchAll(/(\w+_(?:start|end|duration))[:=]\s*([\d.eE+-]+)/g)];
+  el(qa,"p",values.map(([,key,value])=>(names[key]||key)+" "+Number(value).toFixed(3)+" s").join("　")||event);
+}
+el(qa,"p",film.bounds_count?"已检查 "+film.bounds_count+" 段边界，重叠 "+film.conflicts.length+" 处。":"未提供文字和主体边界，遮挡未测。");
+const m=film.motion;
+if(m){
+  el(qa,"p","运动追踪 "+m.tracked_pairs+" 对帧。"+(m.cambi.status==="sampled"?"CAMBI 抽测 "+m.cambi.samples+" 帧，峰值 "+m.cambi.peak+"。":"当前环境未能测量色带。"));
+}else el(qa,"p","动态画质未测。");
+for(const [i,item] of [...film.conflicts,...(m?.events||[])].entries()){
+  const node=el(qa,"article");
+  const kind={hold:"运动中停帧",pan:"快速横移或纵移",shimmer:"局部明暗反复",banding:"渐变色带"};
+  el(node,"h3",item.names?"遮挡　"+item.names.join(" / "):kind[item.kind]+"　"+time(item.frame));
+  const reading={hold:item.value+" 帧接近重复",pan:item.value+" 个画幅 / 秒",
+    shimmer:"局部反复变化占比 "+(item.value*100).toFixed(1)+"%",banding:"CAMBI "+item.value};
+  el(node,"p","帧 ["+item.span.join(", ")+")　"+(reading[item.kind]||""));
+  triptych(node,item);response(node,"issues",i+1,["保留设计","无需调整","需修复","已复核修复"]);
+}
+if(film.blind){
+  const blind=section("盲看反馈","只让未读简报的审片者看 blind 目录。先听对方独立复述，再对照导演意图。参与制作的人只能算自检。");
+  const input=el(blind,"input");input.type="file";input.accept=".json";input.setAttribute("aria-label","选择本片的 recall.json");
+  const status=el(blind,"p","尚未导入反馈。");
+  input.onchange=async()=>{
+    if(!input.files.length)return;
+    try{
+      const data=JSON.parse(await input.files[0].text());
+      if(data.id!==film.blind.id||!["unbriefed","familiar"].includes(data.prior)||!data.memory?.trim()||!data.change?.trim())throw Error();
+      notes.recall.push(data);
+      const node=el(blind,"article");
+      el(node,"h3",data.prior==="unbriefed"?"自述未读脚本":"自检或已读脚本");
+      if(!data.ended)el(node,"p","保存记录前未播放到片尾。","warm");
+      label(node,"p","第一印象",data.memory);label(node,"p","画面依据",data.change);label(node,"p","回看",data.moment);
+      status.textContent="已导入 "+notes.recall.length+" 份反馈。";
+    }catch{status.textContent="请选同一版盲看片生成的 recall.json。"}
+  };
+}
+sections[0][0].click();
+document.querySelector("#save").onclick=()=>{
+  const link=el(document.body,"a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({film,notes},null,2)],{type:"application/json"}));
+  link.download="director-notes.json"; link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动效库 · Story to Film</title>
+<style>
+  :root {color-scheme:dark; --bg:#101113; --ink:#f5f3ef; --sub:#adafb5; --line:#2e3035; --gold:#f1bd7e}
+  * {box-sizing:border-box}
+  body {margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased}
+  button,textarea,input {font:inherit; color:inherit; accent-color:var(--gold)}
+  button {background:none; border:none; padding:0; cursor:pointer; border-radius:6px}
+  button:focus-visible,summary:focus-visible {outline:2px solid var(--gold); outline-offset:3px}
+  button:hover,summary:hover {color:white}
+  svg {display:block; flex:none}
+  header,.row,.brand,.bar,.ratios,nav button,.entry {display:flex; align-items:center}
+  .wrap {width:min(1460px,92vw); margin:auto}
+  header {height:89px; justify-content:space-between; border-bottom:1px solid var(--line)}
+  .brand {gap:13px; font-size:21px; font-weight:600; letter-spacing:-.6px}
+  .brand span {border-left:1px solid #414347; padding-left:16px; margin-left:3px; font-size:16px; font-weight:500; letter-spacing:.05em; color:#d4d4d4}
+  .ratios {padding:3px; gap:2px; background:#1e2024; border:1px solid #2a2c30; border-radius:9px}
+  .ratios button {padding:6px 16px; color:var(--sub); font:500 13px -apple-system,sans-serif; font-variant-numeric:tabular-nums}
+  .ratios [aria-pressed=true] {color:white; background:#41434a; box-shadow:0 1px 3px #0004}
+  main {display:grid; grid-template-columns:minmax(0,1fr) clamp(289px,24vw,355px); gap:clamp(22px,3vw,52px); padding:30px 0 48px}
+  .stage {display:grid; place-items:center; width:100%; aspect-ratio:16/9; max-height:73vh; min-height:320px; background:#090a0c; border-radius:10px; overflow:hidden; cursor:pointer; position:relative; box-shadow:0 0 0 1px #ffffff0c}
+  #error {position:absolute; padding:5%; text-align:center; color:var(--gold); overflow-wrap:anywhere}
+  #film {position:absolute; max-height:100%; max-width:100%; object-fit:contain; height:100%; width:100%; inset:0}
+  .bar {height:66px; gap:18px}
+  .bar button {width:28px; height:34px; display:grid; place-items:center}
+  #seek {min-width:30px; flex:1; height:25px; appearance:none; margin:0; cursor:pointer; background:transparent}
+  #seek::-webkit-slider-runnable-track {height:3px; border-radius:2px; background:linear-gradient(to right,var(--gold) var(--pos),#393b40 var(--pos))}
+  #seek::-webkit-slider-thumb {appearance:none; background:var(--gold); margin-top:-4px; height:11px; width:11px; border-radius:50%}
+  #seek::-moz-range-track {height:3px; background:#393b40}
+  #seek::-moz-range-progress {background:var(--gold)}
+  #seek::-moz-range-thumb {background:var(--gold); border:none}
+  time,code,textarea,.num,.duration {font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace}
+  time,.duration,.num,.bar button {color:var(--sub)}
+  time b {color:var(--ink); font-weight:500}
+  .row {justify-content:space-between; gap:10px}
+  .intro {padding:19px 0; border-top:1px solid var(--line)}
+  h1,h2,p {margin:0}
+  h1 {font-size:25px; font-weight:570; letter-spacing:.025em}
+  .intro p {color:#b8bbc0; margin-top:9px; font-size:15px; max-width:49em; line-height:1.8}
+  .entry {gap:13px}
+  .entry code {color:var(--gold); font-size:12px; padding:1px 7px; border:1px solid #514432; border-radius:5px}
+  aside>.row {margin:0 0 14px; height:30px}
+  aside h2 {font-size:16px; letter-spacing:.035em; font-weight:500}
+  #group {color:var(--sub); font-size:13px; margin-left:auto; padding:4px}
+  #group:hover {color:white}
+  #all {display:flex; align-items:center; gap:5px; font-size:13px; color:var(--gold); padding:4px}
+  .groups {display:flex; gap:3px; border-bottom:1px solid var(--line); margin-bottom:10px}
+  .groups button {flex:1; font-size:14px; padding:6px 0 10px; color:var(--sub); border-radius:0; border-bottom:2px solid transparent}
+  .groups [aria-pressed=true] {color:var(--gold); border-color:var(--gold)}
+  .groups b {font-size:12px; margin-left:6px; font-weight:400; font-variant-numeric:tabular-nums}
+  nav {display:grid; gap:4px; max-height:calc(100vh - 218px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#49474b transparent}
+  nav [hidden] {display:none}
+  nav button {text-align:left; gap:14px; padding:10px; border:1px solid transparent; border-radius:10px; transition:background .15s}
+  nav button:hover {background:#1a1b1e}
+  nav button[aria-current=true] {background:#222327; border-color:#474440}
+  nav button[aria-current=true] .duration,nav button[aria-current=true] strong {color:var(--gold)}
+  nav canvas {width:31%; aspect-ratio:16/9; border-radius:5px; display:block; box-shadow:0 0 0 1px #ffffff18}
+  nav strong,nav small {display:block}
+  nav strong {font-weight:500; font-size:15px; white-space:nowrap}
+  nav small {margin-top:4px; font-size:12px; color:#a3a6ac}
+  .duration {margin-left:auto; font-size:12px}
+  details {border-top:1px solid var(--line); padding-top:14px}
+  summary {width:fit-content; cursor:pointer; font-size:14px; color:#c6c9d0}
+  textarea {display:block; width:100%; padding:16px; margin:14px 0; border:1px solid #3a3c42; border-radius:6px; background:#15171a; line-height:1.6; resize:vertical}
+  .actions {display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .actions button {border:1px solid #414349; padding:6px 13px; font-size:14px}
+  #apply {background:var(--ink); color:var(--bg)}
+  #pick {color:var(--gold)}
+  output {font-size:14px; color:var(--gold)}
+  pre {white-space:pre-wrap; overflow-wrap:anywhere; color:#acb0b7; margin:15px 0 0}
+  @media(max-width:970px){
+    main {grid-template-columns:1fr; gap:18px; padding-top:18px}
+    nav {grid-template-columns:repeat(2,minmax(0,1fr)); max-height:none}
+    .stage {min-height:0} .stage[data-tall=true] {aspect-ratio:3/4; max-height:59vh}
+    header {height:70px}
+  }
+  @media(max-width:630px){
+    .wrap {width:92vw} .brand {font-size:16px; gap:7px} .brand span {display:none}
+    .brand svg {width:25px} .ratios button {padding:5px 8px; font-size:12px}
+    nav {grid-template-columns:1fr; gap:2px} nav canvas {width:29%}
+    nav button {padding:7px} .bar {gap:11px; height:53px}
+    .intro {padding:13px 0} .intro p {font-size:14px} h1 {font-size:22px}
+    time {font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="36" height="29" viewBox="0 0 36 29" fill="none" stroke="#f1bd7e" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 23 14 5l8 11 5-7 8 11M5 27 14 15l7 10 6-8 6 8"/>
+        <circle cx="22.6" cy="4" r="2.8" fill="#f1bd7e" stroke="none"/>
+      </svg>
+      Story to Film <span>动效库</span>
+    </div>
+    <div class="ratios" role="group" aria-label="预览画幅">
+      <button aria-pressed="true">16:9</button><button aria-pressed="false">3:4</button><button aria-pressed="false">9:16</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="stage" title="点击播放或暂停">
+        <canvas id="film" aria-label="动效预览"></canvas>
+        <span id="error" role="alert"></span>
+      </div>
+      <div class="bar">
+        <button id="play" title="播放或暂停（空格）" aria-label="播放">
+          <svg width="21" height="22" viewBox="0 0 20 20" fill="currentColor"><path id="symbol" d="M5 2 18 10 5 18Z"/></svg>
+        </button>
+        <input type="range" id="seek" aria-label="逐帧预览" min="0" value="0" step="1">
+        <time><b id="counter"></b> / <span id="length"></span></time>
+        <button id="replay" title="从头播放" aria-label="从头播放"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.3 8.3 0 1 1 .8 7M4 4v6h6"/></svg></button>
+      </div>
+      <div class="intro">
+        <div class="entry"><h1 id="name"></h1><code id="id"></code></div>
+        <p id="note"></p>
+      </div>
+      <details>
+        <summary>调整参数与导出</summary>
+        <textarea id="data" rows="8" spellcheck="false" aria-label="动效参数 JSON"></textarea>
+        <div class="actions">
+          <button id="apply">应用预览</button>
+          <button id="pick" hidden>选择图片</button>
+          <input type="file" id="files" accept="image/png,image/jpeg,image/webp" hidden>
+          <button id="save">保存参数</button>
+          <button id="reset">还原示例</button>
+          <output id="msg"></output>
+        </div>
+        <pre><code id="cmd"></code></pre>
+        <p style="color:#a9acb1;font-size:13px">在 Skill 目录下执行。选图仅在本页预览，保存的 JSON 与原图放在同一目录。视频和音频在导出时由 FFmpeg 读取。</p>
+      </details>
+    </section>
+    <aside>
+      <div class="row">
+        <h2>镜头列表</h2>
+        <button id="group">本组连播</button>
+        <button id="all"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v1.6H2zm0 4h7v1.6H2zm0 4h5v1.6H2zM10 7l5 3-5 3z"/></svg><span>全部连播</span></button>
+      </div>
+      <div class="groups" role="group" aria-label="镜头分组">
+        <button>图文交互<b></b></button><button>光影转场<b></b></button>
+      </div>
+      <nav aria-label="动效组件"></nav>
+    </aside>
+  </main>
+</div>
+<script src="catalog.js"></script>
+<script src="shaders.js"></script>
+<script src="optics.js"></script>
+<script src="transitions.js"></script>
+<script src="motion.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

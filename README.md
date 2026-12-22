@@ -4,7 +4,7 @@
 
 [![《万古一日》五分钟宽银幕短片](showcase/dawn.jpg)](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)
 
-**[下载《万古一日》完整影片 · MP4](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)**　[看分镜设计与创作依据](showcase/README.md)
+**[下载《万古一日》4K 精修版 · MP4 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)**　[看分镜设计与创作依据](showcase/README.md)
 
 把中华五千年放进一天。从陶寺夯土柱间的晨光，到中国空间站的舷窗，首尾都有人在等日出。这部作品由 69 个三维镜头组成，经过多轮定制、试拍和审片。安装包只带通用工具，影片单独下载。
 

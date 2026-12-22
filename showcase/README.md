@@ -1,6 +1,6 @@
 # 万古一日 · 中华文明五千年
 
-[下载五分钟正片，MP4，1920 × 864](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4) · [史料、音乐和素材来源](sources.md) · [返回 Story to Film](../README.md)
+[下载五分钟正片 · 4K 精修版 · 3840 × 1728 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4) · [史料、音乐和素材来源](sources.md) · [返回 Story to Film](../README.md)
 
 如果五千年只有一天，谁在等第一场日出？我们用一个动作把陶寺与空间站连了起来。以下是成片中的四个位置。每一处都能用一句具体的修改意见重新试镜。
 

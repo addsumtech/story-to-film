@@ -1,30 +1,36 @@
 # Story to Film
 
-**用代码拍一部可以逐镜修改的短片。** 这是给 AI 编程助手用的导演 Skill。从故事、产品或实拍素材开始，先试一场戏，再做分镜、搭景、运镜、剪辑、配音和审片。成片之外，保留能继续修改的工程。
+**简体中文** · [English](README_EN.md)　|　[安装](#安装) · [更新日志](CHANGELOG.md#简体中文) · [最新版本](https://github.com/addsumtech/story-to-film/releases/latest)
+
+**用代码拍一部可以逐镜修改的短片。** Story to Film 是给 AI 编程助手用的导演 Skill。给它一个故事、一件产品或一段实拍素材，先试最关键的一镜。机位、光线和节奏满意了，再做分镜、搭景、剪辑、配音和审片。交付成片，也保留能继续修改的工程。
 
 [![《万古一日》五分钟宽银幕短片](showcase/dawn.jpg)](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)
 
 **[下载《万古一日》4K 精修版 · MP4 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4)**　[看分镜设计与创作依据](showcase/README.md)
 
-把中华五千年放进一天。从陶寺夯土柱间的晨光，到中国空间站的舷窗，首尾都有人在等日出。这部作品由 69 个三维镜头组成，经过多轮定制、试拍和审片。安装包只带通用工具，影片单独下载。
+把中华五千年放进一天。从陶寺夯土柱间的晨光，到中国空间站的舷窗，首尾都有人在等日出。这部作品由 69 个三维镜头组成，经过多轮定制、试拍和审片。全片 5 分钟，普通话旁白，简体中文字幕。影片单独下载。
 
 ## 安装
+
+选择一个能读写项目文件、运行命令的 AI 编程助手。如果电脑上已有 Node.js 和 `npx`，在终端运行下面的命令即可安装。
 
 ```sh
 npx skills add addsumtech/story-to-film
 ```
 
-也可以下载并复制整个 [skills/story-to-film](skills/story-to-film/SKILL.md) 到你使用的助手的技能目录。新会话里试试下面这句话。
+也可以[下载独立安装包](https://github.com/addsumtech/story-to-film/releases/latest/download/story-to-film.zip)，解压后将整个 `story-to-film` 文件夹复制到助手的技能目录。使用仓库源码时，复制 [skills/story-to-film](skills/story-to-film/) 目录，保留 [SKILL.md](skills/story-to-film/SKILL.md) 及其同级文件。
+
+在新会话里试试这句话。
 
 > 用 story-to-film 拍一支 20 秒的离别短片。夜里，火车从站台开走。最后一扇窗滑过时，车里的人和站台上那个人的倒影才第一次站到一起。只听见车轮声。先给我看这最后一镜。
 
 想改一镜，可以接着说「保留机位和灯光，让倒影晚半秒出现。先把修改前后连起来给我看」。在工程里把这一镜改好，再出整片。
 
-**环境**　助手需要能读写工程、运行命令。浏览动效只需现代浏览器。剪辑与验片用 Python 3.10+、FFmpeg、FFprobe、NumPy 和 Pillow。动效导出、Blender、Metal 和本地语音按镜头选用，模型和工具按需安装。Metal 场景需要支持 Metal 的 Mac。安装 Skill 不会自动安装渲染器或模型。
+**按需准备工具**　浏览动效只需现代浏览器。剪辑与验片可准备 Python 3.10+、FFmpeg、FFprobe、NumPy 和 Pillow。做三维试镜时看 [Blender 环境](skills/story-to-film/references/spatial.md)，渲染 Metal 场景需要支持 Metal 的 Mac。安装 Skill 不会自动安装渲染器或下载语音模型。
 
 ## 先看一镜
 
-下载仓库后，用浏览器打开本地 [动效库](skills/story-to-film/assets/motion/index.html#revise)，选择「中途改口」，点播放。无需安装依赖或登录。指针先指出入口，再把竖列转成横条。屏幕出现「等等」，画面停一拍，随后图例移到右边。这个示例用文字表现对话，默认无声。
+在解压后的 `story-to-film` 文件夹中，用浏览器打开 [assets/motion/index.html](skills/story-to-film/assets/motion/index.html#revise)，选择「中途改口」，点播放。无需安装依赖或登录。指针先指出入口，再把竖列转成横条。屏幕出现「等等」，画面停一拍，随后图例移到右边。这个示例用文字表现对话，默认无声。
 
 展开「调整参数与导出」，粘贴[图书借阅示例](skills/story-to-film/references/motion.md#换一组数据试镜)，点「应用预览」。横竖画幅都能查看。想接进自己的影片时再选用 [HyperFrames 导出](skills/story-to-film/references/motion.md#一镜出片)。
 
@@ -49,7 +55,7 @@ npx skills add addsumtech/story-to-film
 
 ## 从参考片开始
 
-[拆解与迁移](skills/story-to-film/references/reference.md)说明怎么核对原话、用时间码分析转场，再换成自己的产品动作。可在仓库根目录用你自己的视频试试取帧。把一段至少 10 秒的素材放在 input.mp4。准备 Python 3.10+、Pillow、FFmpeg 和 FFprobe，输出用新目录。
+[拆解与迁移](skills/story-to-film/references/reference.md)说明怎么核对原话、用时间码分析转场，再换成自己的产品动作。准备 Python 3.10+、Pillow、FFmpeg 和 FFprobe，在仓库根目录放一段至少 10 秒、24 fps 的 `input.mp4`。下面的命令每半秒取一帧，另外查看第 3.5 秒和帧号 196 附近的动作。帧号从 0 开始。每次使用新的输出目录。
 
 ```bash
 python3 -B skills/story-to-film/scripts/review.py input.mp4 --out work/scan --every 0.5 --at 3.5 196f
@@ -59,7 +65,7 @@ python3 -B skills/story-to-film/scripts/review.py input.mp4 --out work/scan --ev
 
 ## 动效库
 
-用浏览器打开本地 [动效库](skills/story-to-film/assets/motion/index.html)，可按组连播、逐帧查看，切换 16:9、3:4、9:16，修改和保存参数。预览无需联网。试试把「改一个数字」中的 `to` 换成 4120，再看「折线成山」怎样接上去。还可以把界面点按换成自己的前后截图，或用原文和批注解释一个判断。
+[本地动效库](skills/story-to-film/assets/motion/index.html)有 18 个可调镜头，可按组连播、逐帧查看，切换 16:9、3:4、9:16，修改和保存参数。预览无需联网。试试把「改一个数字」中的 `to` 换成 4120，再看「折线成山」怎样接上去。还可以把界面点按换成自己的前后截图，或用原文和批注解释一个判断。
 
 [光影转场](skills/story-to-film/assets/motion/index.html#ribbon)收录了从 Topic to Video 宣传片中拆出的 11 个镜头。在「胶片播放键」中展开「调整参数与导出」，选几张自己的照片，看它们怎样折成播放键。点「本组连播」可看完 42 秒的示例，从光环入字到影片墙，再回到开场。建议用开启图形加速的 Chrome 观看。
 
@@ -84,11 +90,17 @@ python3 -B skills/story-to-film/scripts/review.py input.mp4 --out work/scan --ev
 
 ## 本地验证
 
-在仓库根目录运行 `python3 -B -m unittest discover -s tests -v`。需要 FFmpeg、FFprobe、Python 的 NumPy、Pillow、SciPy、SoundFile。三维测试另用 bpy，动态测试用 OpenCV。做真实录音回归时，先按[对齐说明](skills/story-to-film/references/workflow.md#本地强制对齐)准备模型，在仓库外放两段自己的普通话录音，分别是 `l01.wav`「假如，把五千多年的中华文明，放进一天」和 `l02.wav`「现在，天还没亮」。将环境变量 `STORY_TO_FILM_TEST_TAKES` 指向这个目录后再运行。缺少这些可选条件时会标出跳过的项目。
+测试随仓库源码提供。准备好 FFmpeg、FFprobe 和 Python 的 NumPy、Pillow、SciPy、SoundFile 后，在仓库根目录运行以下命令。
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+三维测试另用 `bpy`，动态测试用 OpenCV，色带检测需要支持 CAMBI 的 FFmpeg `libvmaf` 滤镜。做真实录音回归时，先按[对齐说明](skills/story-to-film/references/workflow.md#本地强制对齐)准备模型，在仓库外放两段自己的普通话录音，分别是 `l01.wav`「假如，把五千多年的中华文明，放进一天」和 `l02.wav`「现在，天还没亮」。将环境变量 `STORY_TO_FILM_TEST_TAKES` 指向这个目录后再运行。未配置录音目录时，这项测试会标为跳过。
 
 ## 致谢
 
 - [topic-to-video](https://github.com/addsumtech/topic-to-video) 帮我们把真实操作、连续粗剪、声画同步和逐镜复查串成制作流程。终端采集与配音拼接工具改编自这个 Skill。
 - [HyperFrames](https://github.com/heygen-com/hyperframes) 让可调参数的网页动效能单独导出成镜头。
 
-更多创作参考、工具和具体改动见[致谢与来源](skills/story-to-film/ACKNOWLEDGMENTS.md)。本项目采用 [MIT 许可](LICENSE)，两份改编脚本保留[原项目许可](skills/story-to-film/scripts/LICENSE-topic-to-video.txt)。
+更多创作参考、工具和具体改动见[致谢与来源](skills/story-to-film/ACKNOWLEDGMENTS.md)。项目代码采用 [MIT 许可](LICENSE)，两份改编脚本保留[原项目许可](skills/story-to-film/scripts/LICENSE-topic-to-video.txt)。《万古一日》的成片、封面和剧照用于[作品展示](showcase/README.md)，不在代码许可范围内。

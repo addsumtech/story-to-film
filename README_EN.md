@@ -1,4 +1,4 @@
-<h1 align="center">story-to-film</h1>
+# story-to-film: make films with AI and code
 
 <p align="center">
   <a href="README.md"><strong>简体中文</strong></a> ·

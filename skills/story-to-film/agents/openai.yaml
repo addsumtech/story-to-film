@@ -1,4 +1,4 @@
 interface:
-  display_name: "Story to Film · 电影感短片"
-  short_description: "用摄影、光影与声音拍产品、品牌和叙事短片，支持参考片拆解、多机位试镜和导演审片"
-  default_prompt: "用 $story-to-film 拍一支电影感短片。先选一个让观众情绪发生变化的动作，用视点、光影和声音把它拍出来。拍产品时还要让人看懂它的用途。交付可播放成片和工程。"
+  display_name: "Story to Film"
+  short_description: "Direct and edit cinematic short films with code"
+  default_prompt: "Use $story-to-film to make a cinematic short film. Choose one action that changes how the viewer feels. Show it through camera placement, lighting, and sound. For a product film, make it clear what the product does. Deliver the finished film and an editable project."

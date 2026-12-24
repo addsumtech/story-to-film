@@ -1,33 +1,35 @@
-# 万古一日 · 中华文明五千年
+# Five Thousand Years in a Single Day
 
-**简体中文** · [English](README_EN.md)
+**English** · [简体中文](README_CN.md)
 
-[下载五分钟正片 · 4K 精修版 · 3840 × 1728 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4) · [史料、音乐和素材来源](sources.md) · [返回 Story to Film](../README.md)
+[Download the 5-minute film in Mandarin · 4K · 3840 × 1728 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4) · [Historical sources, music, and credits](sources.md) · [Back to Story to Film](../README.md)
 
-如果五千年只有一天，谁在等第一场日出？我们用一个动作把陶寺与空间站连了起来。以下是成片中的四个位置。每一处都能用一句具体的修改意见重新试镜。
+The stills below come from the English edition. The download is the Mandarin original.
 
-## 00:36　先让光有一个出口
+If five thousand years of Chinese history took place in a single day, who would be waiting for the first sunrise? The same gesture connects Taosi to a space station. Here are four moments where a single directing decision changes how the scene feels.
 
-![陶寺观日](opening.jpg)
+## 00:36　Give the light a way in
 
-如果开场就看见整片天空，片尾的舷窗很难让人想起陶寺。把镜头留在夯土柱之间，先让眼睛适应暗处，再等光穿过那道缝。
+![Sunrise between the pillars at Taosi](opening-en.jpg)
 
-## 02:18　长安街上的三秒
+If the whole sky fills the opening frame, the window at the end may never bring Taosi back to mind. Keep the camera between the rammed-earth pillars. Give the viewer’s eyes time to adjust to the dark, then let the light through the gap.
 
-![长安的长街](avenue.jpg)
+## 02:18　Three seconds over Chang’an
 
-飞过长街时，画面边缘的人进进出出。粗剪里人群忽然换位。我们给场景中的 194 条行人轨迹逐一固定角色、衣着、步态和速度，再检查每一步的位移。这个数包括画外的轨迹。把改动写回场景代码后，就能回到同一时刻，重看同一个人。
+![A view down a busy avenue in Chang’an](avenue-en.jpg)
 
-## 03:50　一只碗
+As the camera flies down the avenue, pedestrians enter and leave the edges of the frame. In the rough cut, some appeared to switch places. We assigned a consistent character, outfit, gait, and speed to each of the 194 paths, including those outside the frame. Then we checked the distance traveled with each step. With those choices in the scene code, we could return to the same instant and follow the same person.
 
-![文物南迁时的瓷碗](bowl.jpg)
+## 03:50　A porcelain bowl
 
-这一段先听见列车。镜头进木箱，轰鸣退下去，留下碗口的一点轻响。接着看抬箱的手。把这一声拿掉再看，试试观众还能不能感觉到箱里装的东西多么易碎。
+![A porcelain bowl packed for the journey south](bowl-en.jpg)
 
-## 04:48　换一个地方等天亮
+We hear the train first. As the camera moves inside a wooden crate, the rumble recedes. A faint ring from the rim of a bowl lingers, then we see the hands lifting the crate. Watch it again without that sound. Does the cargo still feel as fragile?
 
-![空间站舷窗和日光](closing.jpg)
+## 04:48　Waiting for dawn somewhere else
 
-回到开场的视线，朝阳从另一个取景框里出现。在旁白说出「天又亮了」以前，画面已经回答开场的问题。
+![Sunlight through a space station window](closing-en.jpg)
 
-全片共 69 个定制三维镜头，24 fps，HEVC 10-bit 视频，AAC 音频，普通话旁白，简体中文字幕。创作使用了代码搭景、分级渲染、逐镜复查和面向最终人声的字幕对齐。成片、封面与剧照用于作品展示，适用范围与仓库中的 MIT 许可代码分开。影片工程和音色文件不随 Skill 分发。
+The camera returns to the opening line of sight. The sun rises in a different frame. Before the narrator announces the return of daylight, the image has already answered the opening question.
+
+The 24 fps MP4 uses 10-bit HEVC video and AAC audio. It features 69 custom 3D shots, Mandarin narration, and Simplified Chinese subtitles. We built scenes in code, rendered in stages, reviewed each shot, and aligned the subtitles to the final voice track. The film, cover, and stills are showcase materials outside the code’s MIT license. The skill package excludes the film project and voice files.

@@ -1,7 +1,7 @@
 # story-to-film: make films with AI and code
 
 <p align="center">
-  <a href="README_CN.md"><strong>简体中文</strong></a> ·
+  <a href="README_CN.md"><strong>Simplified Chinese</strong></a> ·
   <a href="https://github.com/addsumtech/story-to-film/releases/latest"><strong>Latest release</strong></a> ·
   <a href="CHANGELOG.md#english"><strong>Changelog</strong></a>
 </p>
@@ -72,11 +72,13 @@ Once that shot works, build the rest of the film around it. Manual installation 
 
 To install the original v1.0.0 release, [download the standalone ZIP](https://github.com/addsumtech/story-to-film/releases/download/v1.0.0/story-to-film.zip), extract it, and copy the entire `story-to-film` folder into your assistant’s skills directory. For the latest files on `main`, copy [skills/story-to-film](skills/story-to-film/) with [SKILL.md](skills/story-to-film/SKILL.md) and all its supporting files.
 
-**Tools**　A modern browser is enough to preview motion graphics. For editing and review, have Python 3.10+, FFmpeg, FFprobe, NumPy, and Pillow available. See the [Blender setup](skills/story-to-film/references/spatial.md) for 3D camera tests. Metal scenes require a Mac with Metal support. Renderers and speech models are installed separately.
+**Tools**
+
+A modern browser is enough to preview motion graphics. For editing and review, have Python 3.10+, FFmpeg, FFprobe, NumPy, and Pillow available. See the [Blender setup](skills/story-to-film/references/spatial.md) for 3D camera tests. Metal scenes require a Mac with Metal support. Renderers and speech models are installed separately.
 
 </details>
 
-> The internal production guides and gallery controls are mostly in Simplified Chinese. The [gallery walkthrough](#motion-gallery) pairs each control with its English translation.
+> Internal guides and gallery controls are mostly in Simplified Chinese. Follow the [gallery walkthrough](#motion-gallery) by shot ID and button position.
 
 ## Showcase
 
@@ -129,11 +131,11 @@ Test that reveal first, then build the surrounding shots around it. Music-led pi
 ### Other ways to use the skill
 
 - **Study a reference.** “Use `story-to-film` to break down this ad. Check the on-screen prompts against timecodes. Explain the shots, pacing, pauses, and assets. Distinguish what you can see from what you infer. Give me a new prompt and stop there.”
-- **Adapt a transition.** “Show me the one transition worth studying in this reference. Use it in a short product film with Chinese on-screen text and music only. Use my screen recording and hold on the result long enough to read it.”
+- **Adapt a transition.** “Show me the one transition worth studying in this reference. Use it in a short product film with English on-screen text and music only. Use my screen recording and hold on the result long enough to read it.”
 - **Edit location footage.** “Cut these clips into a city portrait that makes someone overseas want to visit.”
 - **Recut an old film.** “Keep the one shot that still moves you. Rethink the rest.”
 
-For a product that works across platforms, [keep the focus on the product](skills/story-to-film/references/launch.md#区分产品和演示环境). Leave incidental tool names out of the frame. Keep the actual input, action, and result visible. If a feature depends on a particular platform or shortcut, show that requirement and the response.
+For a product that works across platforms, [keep the focus on the product](skills/story-to-film/references/launch.md#%E5%8C%BA%E5%88%86%E4%BA%A7%E5%93%81%E5%92%8C%E6%BC%94%E7%A4%BA%E7%8E%AF%E5%A2%83). Leave incidental tool names out of the frame. Keep the actual input, action, and result visible. If a feature depends on a particular platform or shortcut, show that requirement and the response.
 
 ### Study a reference clip
 
@@ -141,19 +143,19 @@ The [reference guide](skills/story-to-film/references/reference.md) covers check
 
 ## Motion gallery
 
-Open `assets/motion/index.html` in a browser from your installed `story-to-film` folder. The [offline gallery](skills/story-to-film/references/motion.md) has 18 adjustable shots. Play a group, step through frames, switch between 16:9, 3:4, and 9:16, and save parameters. Try changing `to` to `4120` in **Change a number** (改一个数字), then see how **Line to mountain** (折线成山) picks up the shape. Other shots accept before-and-after screenshots or a quotation and annotation.
+Open `assets/motion/index.html` from your `story-to-film` folder in a browser. The [offline gallery](skills/story-to-film/references/motion.md) has 18 adjustable shots and requires no account. Play a group, step through frames, switch between 16:9, 3:4, and 9:16, and save parameters.
+
+The gallery opens on `#ridge` and shows the shot ID beside the title. To switch shots, change the end of the address from `index.html#ridge` to `index.html#edit`. Expand the panel under the preview, set `"to"` to `4120`, and click the first button below the JSON. Switch back to `#ridge` to watch the updated graph turn into a mountain.
 
 ### Preview a shot
 
-Select **Change of mind** (中途改口) and press play. A pointer finds a control. Columns turn into horizontal bars. At “等等” (“Wait”), the animation pauses for a beat and the legend slides to the right. The conversation appears as text. This silent example runs offline without a login or extra packages.
-
-Expand **Edit and export** (调整参数与导出), paste the [library loans example](skills/story-to-film/references/motion.md#换一组数据试镜), and select **Apply preview** (应用预览). Try portrait and landscape. To render the shot for an edit, follow the [HyperFrames export guide](skills/story-to-film/references/motion.md#一镜出片).
+Open `#revise` and press Space to play a silent 10-second scene. Columns turn into horizontal bars. When the user interrupts, the legend slides to the right. Paste the [library loans example](skills/story-to-film/references/motion.md#%E6%8D%A2%E4%B8%80%E7%BB%84%E6%95%B0%E6%8D%AE%E8%AF%95%E9%95%9C) into the text box below the preview, click the first button below it, and try portrait and landscape.
 
 ### Transitions and export
 
-The **Light and transitions** (光影转场) group includes 11 shots from the Topic to Video trailer. In **Filmstrip play button** (胶片播放键), open **Edit and export** (调整参数与导出) and choose your own images. Watch them fold into a play button. Select **Play group** (本组连播) for the 42-second loop. A ring of light becomes part of the title, leads into a wall of films, and returns to the opening shot. Use Chrome with graphics acceleration enabled for these WebGL 2 effects.
+Open `#ribbon` in the group of 11 transitions from the Topic to Video trailer. Expand the panel below the preview and click the second button below the text box to select several images. Watch them fold into a play button. Use the first of the two playback buttons above the shot list to play the 42-second sequence. These WebGL 2 effects work best in Chrome with graphics acceleration enabled.
 
-[Export individual shots with HyperFrames](skills/story-to-film/references/motion.md) when you need them in an edit. This optional path uses Node.js, Chrome, and FFmpeg. Mix the resulting shots with live footage, Metal renders, or Blender scenes.
+Follow the [HyperFrames export guide](skills/story-to-film/references/motion.md#%E4%B8%80%E9%95%9C%E5%87%BA%E7%89%87) to mix individual shots with live footage, Metal renders, or Blender scenes. This optional step requires Node.js, Chrome, and FFmpeg.
 
 ## Reusable scenes
 
@@ -173,8 +175,8 @@ Follow the [scene guide](skills/story-to-film/references/scenes.md) to copy the 
 
 ## Standalone tools
 
-- [Local forced alignment](skills/story-to-film/references/workflow.md#本地强制对齐) uses Qwen3-ForcedAligner on the edited narration and the words actually spoken. Regenerate word timings and subtitles after a change of voice, speed, or pauses.
-- [Local narration](skills/story-to-film/references/workflow.md#voxcpm2-本地配音) uses VoxCPM2 on Apple silicon Macs. Audition individual lines, then generate the narration, timeline, and SRT file. Download the models separately for offline use.
+- [Local forced alignment](skills/story-to-film/references/workflow.md#%E6%9C%AC%E5%9C%B0%E5%BC%BA%E5%88%B6%E5%AF%B9%E9%BD%90) uses Qwen3-ForcedAligner on the edited narration and the words actually spoken. Regenerate word timings and subtitles after a change of voice, speed, or pauses.
+- [Local narration](skills/story-to-film/references/workflow.md#voxcpm2-%E6%9C%AC%E5%9C%B0%E9%85%8D%E9%9F%B3) uses VoxCPM2 on Apple silicon Macs. Audition individual lines, then generate the narration, timeline, and SRT file. Download the models separately for offline use.
 - [Frame-accurate editing](skills/story-to-film/scripts/cut.py) combines recordings, stills, a rendered reel, or shader output with a soundtrack. The tool reports missing frames and protects existing exports.
 - [Offline scoring](skills/story-to-film/scripts/score.py) places musical motifs, ambience, and Foley by beat or frame. See the [sound tools](skills/story-to-film/references/tools.md).
 - [Metal rendering](skills/story-to-film/scripts/Stage.swift) supports custom scenes and materials on Mac, subframe sampling, and previews of specific frames.
@@ -203,7 +205,7 @@ python3 -B -m unittest discover -s tests -v
 
 The 3D test uses `bpy`, motion analysis uses OpenCV, and the banding test uses FFmpeg’s `libvmaf` filter with CAMBI support.
 
-For the recorded speech test, [set up the local aligner](skills/story-to-film/references/workflow.md#本地强制对齐). Put two Mandarin recordings outside the repository, named `l01.wav` (“假如，把五千多年的中华文明，放进一天”) and `l02.wav` (“现在，天还没亮”). Set `STORY_TO_FILM_TEST_TAKES` to that directory and rerun the tests. The recording test is skipped when the variable is unset.
+For the recorded speech test, [set up the local aligner](skills/story-to-film/references/workflow.md#%E6%9C%AC%E5%9C%B0%E5%BC%BA%E5%88%B6%E5%AF%B9%E9%BD%90) and record the two Mandarin sentences from the [test transcript](tests/test_voice_alignment.py#L32) in order. Save the first as `l01.wav` and the second as `l02.wav` in a directory outside the repository. Set `STORY_TO_FILM_TEST_TAKES` to that directory and rerun the tests. The recording test is skipped when the variable is unset.
 
 </details>
 

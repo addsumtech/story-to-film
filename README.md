@@ -29,12 +29,12 @@ Test one key shot first, refine framing, light, and timing, then build the cut. 
 </p>
 
 <p align="center">
-  <a href="showcase/README.md"><img src="showcase/dawn-en.jpg" width="900" alt="Five Thousand Years in a Single Day, the sun rising over a mountain valley"></a>
+  <a href="https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day-en.mp4" title="Download the 4K film in English · 1.88 GB"><img src="showcase/dawn-en.jpg" width="900" alt="Five Thousand Years in a Single Day, the sun rising over a mountain valley"></a>
 </p>
 
 <p align="center">
   <sub>Five Thousand Years in a Single Day · 5 min · 3840 × 1728</sub><br>
-  <a href="https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4"><strong>Download 4K in Mandarin · 2.09 GB</strong></a> ·
+  <a href="https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day-en.mp4"><strong>Download 4K in English · 1.88 GB</strong></a> ·
   <a href="showcase/README.md"><strong>Shot studies</strong></a>
 </p>
 
@@ -110,7 +110,7 @@ The film runs 5 minutes, with 69 custom 3D shots at 3840 × 1728, and downloads 
 </table>
 
 <p align="center">
-  <a href="https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4"><strong>Download 4K in Mandarin · 2.09 GB</strong></a> ·
+  <a href="https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day-en.mp4"><strong>Download 4K in English · 1.88 GB</strong></a> ·
   <a href="showcase/README.md"><strong>Shot studies</strong></a>
 </p>
 

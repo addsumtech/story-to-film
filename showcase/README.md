@@ -2,9 +2,7 @@
 
 **English** · [简体中文](README_CN.md)
 
-[Download the 5-minute film in Mandarin · 4K · 3840 × 1728 · 2.09 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day.mp4) · [Historical sources, music, and credits](sources.md) · [Back to Story to Film](../README.md)
-
-The stills below come from the English edition. The download is the Mandarin original.
+[Download the 5-minute film in English · 4K · 3840 × 1728 · 1.88 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day-en.mp4) · [Historical sources, music, and credits](sources.md) · [Back to Story to Film](../README.md)
 
 If five thousand years of Chinese history took place in a single day, who would be waiting for the first sunrise? The same gesture connects Taosi to a space station. Here are four moments where a single directing decision changes how the scene feels.
 
@@ -32,4 +30,4 @@ We hear the train first. As the camera moves inside a wooden crate, the rumble r
 
 The camera returns to the opening line of sight. The sun rises in a different frame. Before the narrator announces the return of daylight, the image has already answered the opening question.
 
-The 24 fps MP4 uses 10-bit HEVC video and AAC audio. It features 69 custom 3D shots, Mandarin narration, and Simplified Chinese subtitles. We built scenes in code, rendered in stages, reviewed each shot, and aligned the subtitles to the final voice track. The film, cover, and stills are showcase materials outside the code’s MIT license. The skill package excludes the film project and voice files.
+The 24 fps MP4 uses 10-bit HEVC video and AAC audio. It features 69 custom 3D shots with narration and subtitles in English. We built scenes in code, rendered in stages, reviewed each shot, and aligned the subtitles to the final voice track. The film, cover, and stills are showcase materials outside the code’s MIT license. The skill package excludes the film project and voice files.

@@ -1,6 +1,6 @@
 # Five Thousand Years in a Single Day
 
-**English** · [Simplified Chinese](README_CN.md)
+**English** · [简体中文](README_CN.md)
 
 [Download the 5-minute film in English · 4K · 3840 × 1728 · 1.88 GB](https://github.com/addsumtech/story-to-film/releases/download/showcase/one-day-en.mp4) · [Historical sources, music, and credits](sources.md) · [Back to Story to Film](../README.md)
 

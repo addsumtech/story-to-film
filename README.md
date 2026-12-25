@@ -1,7 +1,7 @@
 # story-to-film: make films with AI and code
 
 <p align="center">
-  <a href="README_CN.md"><strong>Simplified Chinese</strong></a> ·
+  <a href="README_CN.md"><strong>简体中文</strong></a> ·
   <a href="https://github.com/addsumtech/story-to-film/releases/latest"><strong>Latest release</strong></a> ·
   <a href="CHANGELOG.md#english"><strong>Changelog</strong></a>
 </p>
